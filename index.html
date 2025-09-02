@@ -1,0 +1,22 @@
+// init()
+function init() {
+    if (currentUser) {
+        userBalance = currentUser.balance || 0;
+        positions = currentUser.positions || [];
+        updateUI();
+    }
+
+    // Setup chart
+    setupChart();
+
+    // Mulai WebSocket Binance
+    startBtcPriceStream();
+
+    // Timeframe button event
+    timeframeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            timeframeButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+}
